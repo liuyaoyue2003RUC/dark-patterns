@@ -247,3 +247,28 @@ nav .nav-item.active { color: var(--nav-text); }
 .demo-page-heading{margin-bottom:12px}.demo-page-heading h1{margin-top:14px}
 /* 桌面端的体验标题与模拟界面共用中轴，返回入口仍在左侧。 */
 @media(min-width:621px){.demo-page-heading h1{text-align:center}}
+
+/* 手机端提示导航栏可以横向浏览 */
+.nav-scroll-cue { display: none; }
+@media (max-width: 620px) {
+  .nav-scroll-cue:not([hidden]) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px 0 22px;
+    background: linear-gradient(90deg, transparent, var(--sidebar) 20px);
+    color: var(--nav-text);
+    font-size: .75rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .nav-scroll-cue i {
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
