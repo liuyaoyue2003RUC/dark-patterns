@@ -850,6 +850,22 @@ const lawLevels={
   ...window.ATLAS_DING_XUE.lawLevels,
   ...window.ATLAS_YANG.lawLevels,
   ...window.ATLAS_CHENG.lawLevels,
+  'law-n24-danishcookies':'监管指南',
+  'law-n25-isoolder':'技术标准',
+  'law-n25-dsainvestigation':'欧盟法规',
+  'law-n25-epaddictive':'政策文件',
+  'law-n25-cmaico2023':'监管指南',
+  'law-n25-precautionary2000':'政策文件',
+  'law-n25-restatement177':'其他资料',
+  'law-n24-clickcancel':'联邦法规',
+  'law-n25-crc25':'国际文件',
+  'law-d25-professionalcodes':'行业规范',
+  'law-a25-appledeletion':'平台规则',
+  'law-e25-dmagdprdraftd':'征求意见稿',
+  'law-f25-indiadraft9':'征求意见稿',
+  'law-n23-s0619-wwgxj3cc':'监管资料',
+  'law-d25-consumeragenda2020':'政策文件',
+  'law-d25-cpccovid2020':'监管资料',
   'law-cn-food-safety-labels':'法律',
   'law-cn-civil-code-496':'法律','law-cn-consumer-protection-26':'法律',
   'report-eu-behavioural-dark-patterns-2022':'机构报告','report-ftc-bringing-dark-patterns-2022':'机构报告',
@@ -858,6 +874,7 @@ const lawLevels={
   'law-us-fosta-2018':'联邦法律','law-us-take-it-down-2025':'联邦法律',"law-ucpd-2005":"欧盟指令","law-gdpr-2016":"欧盟法规","law-california-ccpa":"州法律与规章","law-ftc-section5":"联邦法律","law-eu-dma-2022":"欧盟法规","guide-edpb-deceptive-2023":"监管指南","guide-ftc-endorsement-2023":"监管指南","bill-detour-2019":"立法提案","bill-data-care-2018":"立法提案","report-cnil-shaping-2019":"机构报告","report-ncc-deceived-2018":"机构报告"
 };
 function lawJurisdiction(r){
+  if(r.id==='law-d25-aepdaddictive2024')return '西班牙';
   if(r.id==='law-dsa'||r.tags.includes('欧盟法')||r.region==='欧盟')return '欧盟';
   return ['通用','未标注',''].includes(r.region)?'其他或待归类':r.region;
 }
@@ -908,7 +925,7 @@ function renderResults(){
   if(state.view==='law'){
     const groups=lawGroups(filtered);
     box.innerHTML=`<div class="law-groups">${groups.map(group=>{
-      const levels=[...new Set(group.items.map(r=>lawLevels[r.id]||'其他或待归类'))].sort((a,b)=>{const order=['法律','行政法规','部门规章','行政规范性文件','司法解释','立法资料','征求意见稿','联邦法律','州法律与规章','欧盟法规','欧盟指令','监管指南','立法提案','机构报告','其他或待归类'];return order.indexOf(a)-order.indexOf(b)});
+      const levels=[...new Set(group.items.map(r=>lawLevels[r.id]||'其他或待归类'))].sort((a,b)=>{const order=['法律','行政法规','部门规章','行政规范性文件','司法解释','联邦法律','联邦法规','州法律与规章','欧盟法规','欧盟指令','立法资料','征求意见稿','立法提案','监管指南','监管资料','政策文件','国际文件','技术标准','行业规范','平台规则','机构报告','研究报告','其他资料','其他或待归类'];return order.indexOf(a)-order.indexOf(b)});
       return `<section class="law-group" id="law-group-${group.index}"><h2>${e(group.name)}</h2>${levels.map(level=>`<section class="law-level"><h3>${e(level)}</h3><div class="records-grid">${group.items.filter(r=>(lawLevels[r.id]||'其他或待归类')===level).map(recordCard).join('')}</div></section>`).join('')}</section>`;
     }).join('')}</div>`;
     return;
