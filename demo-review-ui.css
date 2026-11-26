@@ -1,0 +1,26 @@
+/* 嵌入时包含顶部外边距，使 iframe 按实际内容高度伸展。 */
+html.embedded body{display:flow-root}
+/* 体验说明与揭晓控件位于模拟产品之外。 */
+.demo-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 20px}.demo-intro .task,html.embedded .demo-intro .task{margin:0;flex:1;min-width:0}.demo-controls{display:flex;align-items:center;gap:12px;flex:none}.demo-controls[hidden]{display:none!important}.demo-controls .demo-status{color:#6b6b6b;font-size:.8rem}.demo-controls button{min-height:38px;padding:8px 15px;border:1px solid #282828;border-radius:5px;background:#282828;color:#fff;font:600 .8rem/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;white-space:nowrap}.demo-controls button:hover{background:#454545}.demo #review{width:100%;padding:22px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#242424}.demo #review h2{margin:0 0 16px;font-size:1.1rem;line-height:1.4}.demo #review .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.demo #review .steps button,.demo #review .restart{min-height:34px;padding:6px 10px;border:1px solid #d5d5d5;border-radius:4px;background:#fff;color:#303030;font-size:.8125rem}.demo #review .steps [aria-pressed="true"]{border-color:#303030;background:#303030;color:#fff}.demo #review .note{margin:0 0 16px}.demo #review .note h3{display:flex;align-items:center;margin:0 0 7px;font-size:.94rem}.demo #review .note p,.demo #review .references p{margin:0;color:#525252;font-size:.875rem;line-height:1.75}.demo #review .marker{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#f3dcae;color:#302417;font:700 .75rem/1 sans-serif}.demo #review .review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.demo #review .review-actions .restart{margin:0}.demo #review .references{margin-top:19px;border-top:1px solid #e7e7e7;padding-top:13px;font-size:.8125rem;color:#525252}.demo #review .references summary{cursor:pointer}.demo #review .references p{margin-top:8px}.demo #review .references a{display:block;width:fit-content;margin-top:8px;color:#385367;text-decoration:underline;text-underline-offset:3px}.desk:is(.reviewing,.is-reviewing){grid-template-columns:minmax(0,1fr) minmax(255px,.65fr)}
+@media(max-width:820px){.desk:is(.reviewing,.is-reviewing){grid-template-columns:1fr}.desk:is(.reviewing,.is-reviewing) #review{order:-1;max-width:450px;margin-inline:auto}}@media(max-width:600px){.demo-intro{align-items:flex-start;flex-direction:column;gap:12px}.demo-controls{width:100%;justify-content:space-between}}
+
+/* 任务在体验前交代，解析操作紧邻模拟界面。 */
+.demo-intro{display:block;margin:22px 0 20px}
+html.embedded .demo-intro{margin:0 0 22px}
+.demo-intro .task,html.embedded .demo-intro .task{max-width:46rem;margin:0;color:#505a62;font-size:.9375rem;line-height:1.75}
+.demo-intro .task-meta{color:#78818a;font-size:.78rem}
+.demo-controls{width:min(100%,412px);margin:16px auto 0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.demo-controls .demo-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.demo-controls button[data-next="review"]{min-height:40px;padding:8px 15px;border:1px solid #a9b1b6;background:#fff;color:#303c45;font-size:.8125rem;font-weight:600}
+.demo-controls button[data-next="review"]:hover{background:#eef1f2;border-color:#687983}
+@media(max-width:600px){.demo-controls{justify-content:flex-end}}
+/* 桌面端将任务、模拟界面和解析入口组织在同一视觉中轴。 */
+@media(min-width:621px){
+  .demo-intro .task,html.embedded .demo-intro .task{max-width:38rem;margin-inline:auto;text-align:center}
+  .demo-controls{justify-content:center}
+}
+
+/* 解析入口靠近任务提示，并在出现时保持模拟界面位置稳定。 */
+.demo-controls-slot{min-height:40px;width:min(100%,412px);margin:0 auto 16px}
+.demo-controls-slot .demo-controls{width:100%;margin:0;min-height:40px;justify-content:center}
+@media(max-width:450px){.demo-controls-slot{padding:0 12px}}

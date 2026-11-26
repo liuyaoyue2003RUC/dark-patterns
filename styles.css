@@ -412,24 +412,31 @@ main.with-detail { max-width: none; padding: 28px 30px; }
 .oecd-heading a { color: var(--link); font-size: var(--text-label); text-underline-offset: 4px; }
 .oecd-heading a:hover { text-decoration: underline; }
 .oecd-index {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
   max-width: 1040px;
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--line);
 }
-.oecd-category { padding: 22px 24px; border: 1px solid var(--line); background: var(--input-background); border-radius: var(--radius); }
+.oecd-category {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.8fr) minmax(0, 2fr);
+  column-gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.oecd-name, .oecd-description { min-width: 0; }
 .oecd-category h2 { margin: 0; font-size: var(--text-section); line-height: 1.4; font-weight: 600; }
-.oecd-english { margin: 3px 0 14px; color: var(--muted); font-size: var(--text-label); }
+.oecd-english { margin: 5px 0 0; color: var(--muted); font-size: var(--text-label); }
 .oecd-definition { margin: 0; font-size: var(--text-body); }
-.oecd-example { margin: 12px 0 0; color: var(--secondary); font-size: var(--text-summary); }
+.oecd-example { margin: 10px 0 0; color: var(--secondary); font-size: var(--text-summary); }
 .oecd-example span { display: inline-block; margin-inline-end: 3px; font-weight: 650; }
 .oecd-play { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding: 7px 11px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 550; }
 .oecd-play:hover { background: var(--accent-hover); }
-.library-pane .oecd-index { grid-template-columns: 1fr; }
-@media (max-width: 720px) { .oecd-index { grid-template-columns: 1fr; } .oecd-heading { gap: 8px; } }
+@media (max-width: 720px) {
+  .oecd-category { grid-template-columns: 1fr; row-gap: 12px; padding: 20px 0; }
+  .oecd-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
 
 /* 按主题排列的研究问题与概念。 */
 .question-group { scroll-margin-top:24px; margin-top:32px; }
@@ -474,3 +481,21 @@ main.with-detail { max-width: none; padding: 28px 30px; }
   text-decoration-thickness: 2px;
 }
 .question-source .source-details blockquote { margin: .7rem 0; line-height: 1.7; }
+
+/* 类型页：标题、说明、例子与体验入口采用一致的阅读顺序。 */
+.oecd-category{grid-template-columns:minmax(150px,200px) minmax(0,1fr);column-gap:clamp(28px,5vw,64px);padding:30px 0}
+.oecd-category h2{font-size:1.125rem;line-height:1.45;font-weight:600}
+.oecd-english{margin-top:4px;line-height:1.55}
+.oecd-description{max-width:680px}
+.oecd-definition{line-height:1.8;color:var(--text)}
+.oecd-example{display:flex;gap:10px;margin-top:12px;line-height:1.75}
+.oecd-example span{flex:none;margin:0;color:var(--muted);font-weight:500}
+.oecd-play{gap:10px;min-height:36px;margin-top:17px;padding:6px 12px;border:1px solid #aeb9c2;background:transparent;color:var(--link);font-size:var(--text-summary);line-height:1.5}
+.oecd-play:hover{background:var(--hover);color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.oecd-play:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:720px){.oecd-category{grid-template-columns:1fr;row-gap:12px;padding:25px 0}.oecd-description{max-width:none}.oecd-play{margin-top:15px}}
+@media(max-width:620px){main[data-view] .page-heading.oecd-heading{flex-direction:column;align-items:flex-start;gap:6px}main[data-view] .oecd-heading a{white-space:normal}}
+
+/* 法律规制研究问题按主题归组，沿用现有列表样式。 */
+.question-subgroup { margin-top: 26px; }
+.question-subgroup > h3 { margin: 0 0 10px; color: var(--ink, #26313a); font-size: 1rem; font-weight: 600; line-height: 1.5; }

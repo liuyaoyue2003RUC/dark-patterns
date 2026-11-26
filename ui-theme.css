@@ -234,3 +234,16 @@ main[data-view] #results .record-card { border-bottom-color: #eaeaea; }
 .sidebar { color-scheme: dark; border-color: #292e34; }
 nav .nav-item.active { color: var(--nav-text); }
 @media (max-width:620px) { .sidebar { border-color: #39414b; } }
+
+/* 暗黑模式类型中的交互体验 */
+.demo-page-heading { margin-bottom: 24px; }
+.demo-page-heading h1 { margin: 18px 0 0; font-size: var(--text-page); line-height: 1.4; font-weight: 600; }
+.demo-return { color: #555; font-size: var(--text-summary); }
+.demo-return:hover, .demo-return:focus-visible { color: #171717; text-decoration: underline; text-underline-offset: 4px; }
+.demo-frame { display: block; width: 100%; min-height: 780px; border: 0; background: transparent; }
+@media (max-width:620px) { .demo-page-heading { margin-bottom: 20px; } .demo-frame { min-height: 750px; } }
+
+/* 体验页标题与任务文字保持紧凑。 */
+.demo-page-heading{margin-bottom:12px}.demo-page-heading h1{margin-top:14px}
+/* 桌面端的体验标题与模拟界面共用中轴，返回入口仍在左侧。 */
+@media(min-width:621px){.demo-page-heading h1{text-align:center}}

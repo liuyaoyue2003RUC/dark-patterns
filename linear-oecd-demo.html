@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>幕间 · 流媒体会员体验</title>
-  <link rel="stylesheet" href="oecd-demo.css">
-  <script defer src="oecd-demo.js"></script>
+  <link rel="stylesheet" href="oecd-demo.css?v=2a896316fc6d">
+  <link rel="stylesheet" href="linear-demo.css?v=bd1122a217c9">
+  <link rel="stylesheet" href="demo-review-ui.css?v=673d3bf0aa81">
+  <script defer src="oecd-demo.js?v=8abdebf250ef"></script>
+  <script defer src="demo-embed.js?v=c3f6ee53585a"></script>
 </head>
 <body>
   <main class="demo">
@@ -13,8 +16,9 @@
       <a href="index.html#type">← 暗黑模式类型</a>
       <span>模拟体验</span>
     </header>
-    <p id="task" class="task">你想看完《退潮之后》，只打算订阅一个月。</p>
-    <div class="desk">
+    <div class="demo-intro"><p id="task" class="task">你想看完《退潮之后》，只打算订阅一个月。</p></div>
+    <div class="demo-controls-slot"><div id="demo-controls" class="demo-controls" hidden></div></div>
+  <div class="desk">
       <section class="service" aria-label="幕间流媒体">
         <header class="service-bar">
           <span class="wordmark">幕间<span> M U J I A N</span></span>
@@ -27,7 +31,8 @@
       </section>
       <aside id="review" aria-labelledby="review-title" hidden></aside>
     </div>
-    <noscript>启用 JavaScript 后即可体验。</noscript>
+
+<noscript>启用 JavaScript 后即可体验。</noscript>
   </main>
 </body>
 </html>

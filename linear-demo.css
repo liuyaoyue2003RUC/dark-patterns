@@ -1,0 +1,15 @@
+:root { background: #fff; color: #242424; color-scheme: light; }
+.demo-bar { border-color: #e5e5e5; color: #666; }
+.demo-bar a { color: #303030; }
+#review { background: #fff; border-color: #e5e5e5; border-radius: 12px; }
+.note p, .references p, .references { color: #525252; }
+.steps button, .restart { border-color: #d5d5d5; background: #fff; color: #303030; }
+.steps [aria-pressed="true"] { background: #303030; color: #fff; border-color: #303030; }
+:where(a, button, summary, input):focus-visible { outline-color: #303030; }
+.service :focus-visible { outline-color: #f4d798; }
+html.embedded .demo { max-width: none; margin: 0; padding: 0 0 32px; }
+html.embedded .demo-bar { display: none; }
+html.embedded .task { margin: 0 0 20px; }
+@media (max-width: 820px) {
+  html.embedded .desk.is-reviewing #review { order: -1; }
+}

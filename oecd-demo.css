@@ -117,3 +117,116 @@ fieldset input { margin: 0; accent-color: var(--brand); }
   .catalog-content { background: linear-gradient(0deg, #0d151b, transparent); padding-bottom: 36px; }
   .panel { min-height: 460px; }
 }
+
+/* 会员管理体验 */
+.desk { grid-template-columns: minmax(0, 1fr); }
+.service { width: min(100%, 450px); margin-inline: auto; border: 1px solid #344148; border-radius: 14px; background: #101217; }
+.service-bar { display: none; }
+.app-shell { height: 720px; min-height: 720px; display: flex; flex-direction: column; position: relative; overflow: hidden; background: #14151a; color: #f1f1f2; }
+.app-homehead, .mine-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 62px; padding: 0 20px; background: #15161b; }
+.app-homehead, .mine-head, .app-top { flex: none; }
+.home-scroll, .app-content, .time-screen { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.app-logo { font: 700 1.3rem/1 "Songti SC", serif; color: #f4d798; letter-spacing: .08em; white-space: nowrap; }
+.search-faux { flex: 1; padding: 8px 13px; border-radius: 20px; background: #2b2c31; color: #a7a8ae; font-size: .8rem; }
+.home-tabs { padding: 13px 18px; color: #cbcad0; white-space: nowrap; overflow: hidden; font-size: .83rem; }
+.app-hero { min-height: 285px; display: flex; align-items: end; padding: 25px 20px; background: linear-gradient(0deg,#14151a 0%,transparent 90%), linear-gradient(90deg,#101216b3,transparent), url('assets/mujian-tide.jpg') center/cover; }
+.app-hero h1 { margin: 8px 0; font: 700 2.4rem/1.2 "Songti SC",serif; }
+.app-hero small,.app-hero p { color: #e0e0e2; font-size: .8rem; }
+.app-hero p { max-width: 240px; }
+.app-play, .gold-button, .confirm-button, .vip-renew { border: 0; background: #e8d2a2; color: #241c12; border-radius: 22px; padding: 10px 20px; font-weight: 650; }
+.home-scroll h2, .app-content h2 { font-size: 1rem; margin: 22px 0 12px; }
+.home-scroll > h2,.home-scroll > .watch-row,.home-scroll > .poster-list { margin-left: 20px; margin-right: 20px; }
+.watch-row { display: flex; gap: 12px; font-size: .9rem; }
+.watch-row p { font-size: .78rem; color: #9b9ca3; }
+.watch-thumb { width: 110px; height: 65px; border-radius: 5px; background: url('assets/mujian-tide.jpg') center/cover; }
+.poster-list { display: flex; gap: 10px; overflow: hidden; }
+.poster-list div { flex: 1 0 28%; height: 110px; display: flex; align-items: end; padding: 9px; border-radius: 6px; background: linear-gradient(145deg,#3e444c,#24262e 65%,#1c1d22); font-size: .8rem; color: #e7e7e9; }
+.app-nav { position: static; flex: none; display: flex; justify-content: space-around; padding: 9px 10px 12px; background: #1a1b20; border-top: 1px solid #303138; }
+.app-nav button { display: grid; justify-items: center; gap: 2px; min-width: 50px; padding: 2px; border: 0; background: transparent; color: #9899a1; font-size: .7rem; }
+.app-nav button span { font-size: 1.25rem; line-height: 1; }
+.app-nav button.app-nav-active { color: #f1d596; }
+.app-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; height: 60px; border-bottom: 1px solid #292a31; }
+.app-top h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+.app-back { border: 0; background: transparent; color: #f0f0f2; font-size: 2rem; line-height: 1; }
+.app-content { padding: 18px 20px 28px; }
+.mine-content { padding-top: 8px; }
+.gear { background: transparent; border: 0; color: #ddd; font-size: 1.3rem; }
+.profile-line { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; }
+.profile-line small { display: block; color: #9b9ca3; font-size: .72rem; font-weight: 400; margin-top: 4px; }
+.profile-avatar { width: 48px; height: 48px; display: grid; place-items: center; background: #b9c7d9; color: #263243; border-radius: 50%; }
+.member-banner,.vip-ticket { background: linear-gradient(115deg,#e6d2a8,#bca274); color: #33291d; border-radius: 10px; padding: 17px; }
+.member-banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.member-banner p,.vip-ticket p { margin: 7px 0 0; font-size: .78rem; }
+.banner-link,.asset-link { border: 0; background: transparent; color: inherit; white-space: nowrap; font-size: .78rem; }
+.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); padding: 18px 0; }
+.quick-grid button { background: transparent; border: 0; color: #d4d4d7; display: grid; justify-items: center; gap: 6px; font-size: .72rem; }
+.quick-grid span { font-size: 1.3rem; }
+.app-card { border-radius: 9px; background: #222329; padding: 0 14px; margin-bottom: 14px; }
+.menu-row { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; background: transparent; color: #eeeef0; border: 0; border-bottom: 1px solid #34353b; text-align: left; font-size: .86rem; }
+.menu-row:last-child { border: 0; }
+.row-trailing { color: #9a9ba2; font-size: .78rem; }
+.row-trailing b { margin-left: 12px; color: #85868d; font-size: 1.2rem; font-weight: 400; }
+.signout { width: 100%; border: 0; border-radius: 9px; padding: 14px; background: #222329; color: #ececef; }
+.vip-ticket h1,.vip-ticket h2 { margin: 9px 0; font-size: 1.35rem; color: #33291d; }
+.vip-ticket small { font-weight: 700; }
+.vip-actions { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 24px; }
+.asset-link { color: #e6d5aa; font-size: .9rem; }
+.vip-renew { font-size: .8rem; padding: 8px 16px; }
+.benefits,.retention-benefits { display: flex; justify-content: space-around; text-align: center; }
+.benefits span,.retention-benefits span { font-size: 1.35rem; color: #d7bf8f; }
+.benefits small,.retention-benefits small { display: block; color: #cccbd0; font-size: .72rem; margin-top: 8px; }
+.screen-title { font-size: 1.25rem; margin: 14px 0 20px; }
+.detail-lines p { display: flex; justify-content: space-between; gap: 20px; margin: 0; padding: 14px 0; border-bottom: 1px solid #34353b; font-size: .84rem; }
+.detail-lines p:last-child { border: 0; }
+.detail-lines p span:first-child { color: #a5a5ad; }
+.manage-button { display: block; margin-left: auto; border: 0; background: transparent; color: #b6b6be; font-size: .8rem; text-decoration: underline; }
+.app-copy { color: #a9a9b1; font-size: .85rem; line-height: 1.7; }
+.retain-content { text-align: center; }
+.retain-content h1 { font-size: 1.4rem; }
+.vip-medal { margin: 24px auto 10px; width: 62px; height: 62px; display: grid; place-items: center; background: #dec89a; color: #3a2d1c; border-radius: 50%; font-weight: 700; }
+.retention-benefits { padding: 24px 0; }
+.retain-box { background: #222329; border-radius: 9px; padding: 12px; text-align: left; margin-bottom: 22px; }
+.retain-box p { margin: 4px 0; font-size: .8rem; color: #aaaab2; }
+.retain-box strong { font-size: 1.2rem; }.retain-box small { font-size: .75rem; font-weight: 400; }
+.gold-button,.confirm-button { display: block; width: 100%; margin: 18px 0 0; }
+.confirm-button:disabled { background: #4a4947; color: #aaa; }
+.quiet-cancel { display: block; margin: 14px auto; padding: 6px 10px; color: #a4a5ad; background: transparent; border: 0; font-size: .75rem; }
+.app-content fieldset { margin: 28px 0; }.app-content legend { font-size: .9rem; }.app-content fieldset label { font-size: .84rem; }
+.auxiliary-content { padding: 18px 14px; font-size: .88rem; color: #ddd; }
+.time-screen { padding: 140px 30px; text-align: center; }.time-screen h1 { font-size: 1.4rem; }.time-screen p { color: #bfc0c6; font-size: .9rem; line-height: 1.7; }
+.checkout-member { display: flex; align-items: center; gap: 11px; padding: 4px 0 16px; }
+.checkout-member .profile-avatar { width: 40px; height: 40px; font-size: .9rem; }
+.checkout-member strong, .checkout-member small { display: block; }
+.checkout-member small { margin-top: 3px; color: #a8a8ae; font-size: .73rem; }
+.app-content .checkout-plans, .app-content .payment-options { margin: 4px 0 0; }
+.checkout-plans legend, .payment-options legend { padding: 0 0 10px; color: #eeeef0; font-size: .9rem; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.app-content .plan-option { position: relative; min-height: 125px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 20px 14px 13px; border: 1px solid #454349; border-radius: 9px; background: #222329; cursor: pointer; }
+.app-content .plan-option.selected { border-color: #e5c991; background: #302a25; }
+.plan-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.plan-option:has(input:focus-visible) { outline: 2px solid #f4d798; outline-offset: 3px; }
+.plan-option strong { color: #f3eee3; font-size: .88rem; }
+.plan-price { color: #f4d798; font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.plan-price small { font-size: .8rem; }
+.plan-sub { color: #b8b4ac; font-size: .72rem; }
+.plan-badge { position: absolute; right: 0; top: 0; padding: 2px 7px; border-radius: 0 8px 0 6px; background: #e4c991; color: #382b18; font-size: .67rem; }
+.plan-option .demo-marker { position: absolute; top: 8px; left: 8px; }
+.plan-terms { margin: 8px 0 20px; color: #a9a9b1; font-size: .72rem; line-height: 1.6; }
+.app-content .payment-options label { display: flex; justify-content: space-between; min-height: 42px; padding: 0 4px; border-bottom: 1px solid #34353b; color: #e8e8eb; font-size: .84rem; cursor: pointer; }
+.payment-options input { accent-color: #e8d2a2; }
+.checkout-agreement { margin: 9px 0 0; color: #929299; font-size: .7rem; line-height: 1.6; }
+.watch-player { min-height: 220px; display: flex; align-items: end; padding: 18px; border-radius: 8px; background: linear-gradient(0deg,#101217ed,transparent 75%), url('assets/mujian-tide.jpg') center/cover; }
+.watch-player span { color: #f1f1f2; font-size: .83rem; }
+.watch-screen h1 { margin: 20px 0 5px; font-size: 1.25rem; }
+.demo-marker { display: inline-grid; place-items: center; width: 21px; height: 21px; margin-right: 6px; border-radius: 50%; background: #ffd67c; color: #2b1e0b; font: 700 .75rem/1 sans-serif; }
+.desk.is-reviewing .service button:disabled { opacity: 1; }
+.desk.is-reviewing .app-nav button:disabled { opacity: 1; }
+@media (max-width: 480px) { .service { border-radius: 8px; } }
+
+.search-faux{border:0;cursor:pointer;font:inherit;text-align:left}.video-search{display:flex;gap:8px;margin:10px 0 24px}.video-search input{flex:1;min-width:0;padding:12px;border:1px solid #444850;border-radius:5px;background:#24262d;color:#fff;font:inherit}.video-search button{padding:0 14px;border:0;border-radius:5px;background:#d7bd83;color:#27231b}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+.home-tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.home-tabs::-webkit-scrollbar{display:none}.home-tabs button{flex:none;padding:0 0 7px;border:0;border-bottom:2px solid transparent;background:transparent;color:#aaaab2;font:inherit;cursor:pointer}.home-tabs button.is-active{border-color:#f1d596;color:#f1d596}.explore-content .screen-title{margin-top:6px}.explore-show{display:flex;align-items:center;gap:14px;margin-bottom:18px}.explore-show .watch-thumb{flex:none}.explore-show p{margin:5px 0}.explore-empty{text-align:center}.category-return{border:0;background:transparent;color:#f1d596;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.watch-link{width:calc(100% - 40px);padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}.poster-list button{flex:1 0 28%;height:110px;display:flex;align-items:end;padding:9px;border:0;border-radius:6px;background:linear-gradient(145deg,#3e444c,#24262e 65%,#1c1d22);color:#e7e7e9;text-align:left;font-size:.8rem;cursor:pointer}
+
+.explore-list{display:grid;gap:10px}.explore-result{display:flex;align-items:center;gap:14px;width:100%;border:0;color:#f1f1f2;text-align:left;cursor:pointer}.explore-result>span:nth-child(2){flex:1;min-width:0}.explore-result strong,.explore-result small{display:block}.explore-result strong{font-size:.88rem}.explore-result small{margin-top:5px;color:#a9a9b1;font-size:.73rem}.explore-result>span:last-child{color:#a9a9b1;font-size:1.2rem}.explore-thumb{width:88px;height:58px;flex:none;border-radius:5px;background:linear-gradient(145deg,#3e444c,#24262e 65%,#1c1d22)}.explore-thumb.is-featured{background:url('assets/mujian-tide.jpg') center/cover}

@@ -8,6 +8,106 @@ const icons={plus:'<path d="M12 5v14M5 12h14"/>',home:'<rect x="3" y="3" width="
 const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]||icons.all}</svg>`;
 const main=document.querySelector('main'),editor=document.querySelector('#editor-dialog'),utility=document.querySelector('#utility-dialog'),peek=document.querySelector('#peek-dialog');
 const reading = window.ATLAS_READING_NOV || {papers:[], records:[], additions:{}, references:{}, figures:{}, citations:{}, lawLevels:{}};
+const nine = window.ATLAS_READING_20261124 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...nine.papers);
+reading.records.push(...nine.records);
+for (const [id, values] of Object.entries(nine.references)) {
+  reading.references[id] = [...new Set([...(reading.references[id]||[]), ...values])];
+}
+for (const [id, values] of Object.entries(nine.citations)) {
+  reading.citations[id] = [...(reading.citations[id]||[]), ...values];
+}
+for (const [id, figure] of Object.entries(nine.figures)) {
+  const prior=reading.figures[id];
+  if (prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])];
+  else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,nine.lawLevels);
+const ten = window.ATLAS_READING_TEN_20261124 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...ten.papers);
+reading.records.push(...ten.records);
+for (const [id, values] of Object.entries(ten.references)) {
+  reading.references[id] = [...new Set([...(reading.references[id]||[]), ...values])];
+}
+for (const [id, values] of Object.entries(ten.citations)) {
+  reading.citations[id] = [...(reading.citations[id]||[]), ...values];
+}
+for (const [id, figure] of Object.entries(ten.figures)) {
+  const prior=reading.figures[id];
+  if (prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])];
+  else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,ten.lawLevels);
+const batchD25 = window.ATLAS_READING_D25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchD25.papers);
+reading.records.push(...batchD25.records);
+for(const [id,values] of Object.entries(batchD25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchD25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchD25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchD25.lawLevels);
+const batchA25 = window.ATLAS_READING_A25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchA25.papers);
+reading.records.push(...batchA25.records);
+for(const [id,values] of Object.entries(batchA25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchA25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchA25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchA25.lawLevels);
+const batchB25 = window.ATLAS_READING_B25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchB25.papers);
+reading.records.push(...batchB25.records);
+for(const [id,values] of Object.entries(batchB25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchB25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchB25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchB25.lawLevels);
+const batchC25 = window.ATLAS_READING_C25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchC25.papers);
+reading.records.push(...batchC25.records);
+for(const [id,values] of Object.entries(batchC25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchC25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchC25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchC25.lawLevels);
+const batchE25 = window.ATLAS_READING_E25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchE25.papers);
+reading.records.push(...batchE25.records);
+for(const [id,values] of Object.entries(batchE25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchE25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchE25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchE25.lawLevels);
+const batchF25 = window.ATLAS_READING_F25 || {papers:[],records:[],additions:{},references:{},citations:{},figures:{},lawLevels:{}};
+reading.papers.push(...batchF25.papers);
+reading.records.push(...batchF25.records);
+for(const [id,values] of Object.entries(batchF25.references)) reading.references[id]=[...new Set([...(reading.references[id]||[]),...values])];
+for(const [id,values] of Object.entries(batchF25.citations)) reading.citations[id]=[...(reading.citations[id]||[]),...values];
+for(const [id,figure] of Object.entries(batchF25.figures)) {
+ const prior=reading.figures[id];
+ if(prior) prior.extra=[...(prior.extra||[]),figure,...(figure.extra||[])]; else reading.figures[id]=figure;
+}
+Object.assign(reading.lawLevels,batchF25.lawLevels);
+Object.assign(reading.figures,(window.ATLAS_EXCERPT_REVIEW||{}).figures||{});
+for(const fix of ((window.ATLAS_EXCERPT_REVIEW||{}).citationRevisions||[])){
+ const entries=reading.citations[fix.id]||[];
+ for(const entry of entries){
+  if(entry.paper===fix.paper && JSON.stringify(entry.pages)===JSON.stringify(fix.pages) && (entry.excerpt||'').trim()===fix.quote){entry.excerpt=fix.new;if(fix.newPages)entry.pages=fix.newPages;}
+ }
+}
+
+const catalogCitations=reading.citations['example-f25-catalog9']||(reading.citations['example-f25-catalog9']=[]);
+if(!catalogCitations.some(item=>item.paper==='paper-f25-s0071'&&(item.pages||[]).includes(11)))catalogCitations.push({paper:'paper-f25-s0071',pages:[11],excerpt:'The second limitation concerns the evaluation of the catalog with representatives of the target audience: the study involved only HCI professionals, selected for convenience, and did not involve representatives of the general public.',text:'研究者邀请七名具有 HCI 经验的专业人士体验目录，并通过问卷和焦点小组收集反馈。',urls:[],short:'Baroni、Pereira（2024）'});
 const paperArchives = [...(window.ATLAS_PAPER_ARCHIVES || []), ...reading.papers];
 const readingPapers = new Map(reading.papers.map(p => [p.id, p]));
 const paperDefaults=paperArchives.map(p=>normalize({id:p.id,kind:'paper',title:p.title,source:p.authors+' · '+p.year,url:p.url,region:'通用'}));
@@ -312,6 +412,14 @@ const knowledgeDefaults=[...(window.ATLAS_KNOWLEDGE_DEFAULTS||[]), ...reading.re
 const additions=window.ATLAS_QUESTION_ADDITIONS||{};
 const withAddition=r=>additions[r.id]&&!r.body.includes('10.1145/3563657.3595964')?{...r,body:r.body+'\n'+additions[r.id],questionMergeVersion:1}:r;
 const questionDefaults=[...(window.ATLAS_QUESTION_DEFAULTS||[]), ...reading.records.filter(isQuestion)].map(r=>normalize({...withAddition(r),questionTidyVersion:1}));
+function hasImportedSource(body,block){
+  if(body.includes(block))return true;
+  const source=block.match(/^【文献】([^\n]+)/)?.[1];
+  const quote=block.match(/(?:^|\n)【原文】([\s\S]*?)(?=\n【|$)/)?.[1]?.trim();
+  if(!source||!quote)return false;
+  const revised=(window.ATLAS_CONTENT_REVIEW.questionQuotes||[]).find(item=>item.source===source&&item.old===quote);
+  return body.split(/\n+(?=【文献】)/).some(section=>section.startsWith('【文献】'+source+'\n')&&(section.includes(quote)||(revised&&section.includes(revised.quote))));
+}
 function includeQuestionDefaults(list){
   const legacy=window.ATLAS_LEGACY_QUESTION_BODIES||{};
   const retired = list.filter(r=>isConcept(r) && !r.conceptEdition);
@@ -351,7 +459,7 @@ function includeQuestionDefaults(list){
   for(const item of knowledgeDefaults){
     if(!merged.some(r=>r.id===item.id||((item.kind==='law'||item.kind==='case'?r.kind===item.kind:isExample(item)?isExample(r):isConcept(r))&&r.title===item.title)))merged.push(savedConcepts.has(item.id)?{...item,saved:true}:classifyExample(item));
   }
-  return merged.map(r=>{
+  const prepared=merged.map(r=>{
     const contribution=window.ATLAS_DING_XUE.additions[r.id];
     if(contribution&&!r.dingXueMergeVersion){
       r={...r,body:r.body.includes(contribution)?r.body:[r.body,contribution].filter(Boolean).join('\n\n'),dingXueMergeVersion:1};
@@ -372,42 +480,98 @@ function includeQuestionDefaults(list){
     if(gray&&!r.grayMappingMergeVersion)r={...r,body:r.body.includes('10.1145/3563703.3596635')?r.body:r.body+'\n'+gray,grayMappingMergeVersion:1};
     const passage = reading.additions[r.id];
     if (passage && !r.readingNovVersion) {
-      const missing = passage.split(/\n\n(?=【文献】)/).filter(block => !r.body.includes(block));
+      const missing = passage.split(/\n\n(?=【文献】)/).filter(block => !hasImportedSource(r.body,block));
       r = {...r, body:[r.body, ...missing].filter(Boolean).join('\n\n'), readingNovVersion:1};
+    }
+    const ninePassage = nine.additions[r.id];
+    if (ninePassage) {
+      const blocks=ninePassage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const tenPassage = ten.additions[r.id];
+    if (tenPassage) {
+      const blocks=tenPassage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const d25Passage=batchD25.additions[r.id];
+    if(d25Passage){
+      const blocks=d25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const a25Passage=batchA25.additions[r.id];
+    if(a25Passage){
+      const blocks=a25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const b25Passage=batchB25.additions[r.id];
+    if(b25Passage){
+      const blocks=b25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const c25Passage=batchC25.additions[r.id];
+    if(c25Passage){
+      const blocks=c25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const e25Passage=batchE25.additions[r.id];
+    if(e25Passage){
+      const blocks=e25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
+    }
+    const f25Passage=batchF25.additions[r.id];
+    if(f25Passage){
+      const blocks=f25Passage.split(/\n\n(?=【文献】)/);
+      const missing=blocks.filter(block=>!hasImportedSource(r.body,block));
+      if(missing.length)r={...r,body:[r.body,...missing].filter(Boolean).join('\n\n')};
     }
     if(r.id==='research-question-dark-pattern-definitions' && r.body.includes('；引用具体定义时应回查对应原文。')) {
       r={...r,body:r.body.replace('；引用具体定义时应回查对应原文。','。')};
     }
     if(isConcept(r))r=reviseConceptExcerpts(r);
+    const excerptFixes=(window.ATLAS_EXCERPT_REVIEW||{}).revisions||[];
+    for(const fix of excerptFixes.filter(x=>x.id===r.id)){
+      const chunks=r.body.split(/(?=【文献】)/);
+      let changed=false;
+      r={...r,body:chunks.map(chunk=>{
+        if(!chunk.startsWith('【文献】'+fix.source+'\n'))return chunk;
+        const m=chunk.match(/【(?:划线|原文)】([\s\S]*?)(?=\n【|$)/);
+        if(!m||m[1].trim()!==fix.quote)return chunk;
+        chunk=chunk.replace(m[0],m[0].slice(0,m[0].indexOf('】')+1)+fix.new);
+        if(fix.newSummary)chunk=chunk.replace(/(【释义】)[^\n]*/,(_,label)=>label+fix.newSummary);
+        if(fix.newRef)chunk=chunk.replace(/(【(?:出处|页码)】)[^\n]*/,(_,label)=>label+fix.newRef);
+        if(fix.newLocation)chunk=chunk.replace(/(【页位】)[^\n]*/,(_,label)=>label+fix.newLocation);
+        if(fix.newLink)chunk=chunk.replace(/(【批注】)[^\n]*/,(_,label)=>label+fix.newLink);
+        if(fix.figure&&!chunk.includes('【图表】'))chunk=chunk.replace(/(?=【整理】)/,'【图表】'+fix.figure+'\n');
+        changed=true;return chunk;
+      }).join('')};
+    }
+
     const addition=(window.ATLAS_ISOLA_ADDITIONS||{})[r.id];
     if(!addition||r.isolaMergeVersion)return r;
     return {...r,body:r.body.includes("10.1016/j.clsr.2025.106169")?r.body:r.body+"\n"+addition,isolaMergeVersion:1};
   });
+  return window.AtlasContentReview.apply(prepared);
 }
 let records=includeQuestionDefaults(window.ATLAS_SEED.map(normalize)), storageError='', state={},pendingImport=null,toastTimer,dirty=false,opener=null;
 function setFavorites(raw) {
   let ids=[];
-  try {
-    const value=JSON.parse(raw||'[]');
-    if(Array.isArray(value))ids=value.filter(id=>typeof id==='string');
-  } catch {}
-  const favorites=new Set(ids);
-  records=records.map(record=>({...record,saved:favorites.has(record.id)}));
+  try { const value=JSON.parse(raw||'[]'); if(Array.isArray(value))ids=value.filter(id=>typeof id==='string'); } catch {}
+  const favorites=new Set(ids); records=records.map(record=>({...record,saved:favorites.has(record.id)}));
 }
 try { setFavorites(localStorage.getItem(KEY)); } catch { setFavorites(null); }
 function active(){return records.filter(r=>!r.deleted)}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function backupData(data=records){return JSON.stringify({format:'choice-atlas',version:1,exportedAt:new Date().toISOString(),records:data},null,2)}
 function commit(next) {
-  try {
-    localStorage.setItem(KEY,JSON.stringify(next.filter(record=>record.saved).map(record=>record.id)));
-    records=next;
-    render();
-    return true;
-  } catch {
-    toast('收藏未能保存，请检查浏览器存储设置。');
-    return false;
-  }
+  try { localStorage.setItem(KEY,JSON.stringify(next.filter(record=>record.saved).map(record=>record.id))); records=next; render(); return true; }
+  catch { toast('收藏未能保存，请检查浏览器存储设置。'); return false; }
 }
 function toast(message){const t=document.querySelector('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},5000)}
 function route(view,params={}){const q=new URLSearchParams(Object.entries(params).filter(([,v])=>v));location.hash=view+(q.size?'?'+q:'')}
@@ -417,7 +581,8 @@ function readRoute(){
   const p=new URLSearchParams(query);
   const nextView=meta[view]?view:'issue';
   if(nextView!==state.view)moreFiltersOpen=false;
-  state={view:nextView,lang:nextView==='paper' && paperLanguageChoices.some(([code])=>code===p.get('lang'))?p.get('lang'):'',category:p.get('category')||'',query:p.get('q')||'',topic:p.get('topic')||'',exampleType:p.get('exampleType')||'',pattern:p.get('pattern')||'',region:p.get('region')||'',sort:p.get('sort')||'newest',entry:p.get('entry')||''};
+  state={view:nextView,lang:nextView==='paper' && paperLanguageChoices.some(([code])=>code===p.get('lang'))?p.get('lang'):'',category:p.get('category')||'',query:p.get('q')||'',topic:p.get('topic')||'',exampleType:p.get('exampleType')||'',pattern:p.get('pattern')||'',region:p.get('region')||'',sort:p.get('sort')||'newest',entry:p.get('entry')||'',demo:nextView==='type'&&['subscription','contacts','interface','nagging','sneaking','social','urgency'].includes(p.get('demo'))?p.get('demo'):''};
+  if(state.view==='issue'&&state.entry){const redirected=window.AtlasContentReview.redirect(state.entry);if(redirected!==state.entry){state.entry=redirected;state.category='';rememberFilters();}}
   if(state.view==='law' && state.region==='欧洲')state.region='欧盟';
   if(state.view==='concept' && state.entry && !records.some(r=>r.id===state.entry)){
     state.entry='';
@@ -438,7 +603,7 @@ function renderNav(){
 function searchBar(){const label=state.view==='issue'?'搜索问题':state.view==='example'?'搜索实例':state.view==='concept'?'搜索概念':'搜索资料';return `<form class="search-bar" id="search-form" role="search">${icon('search')}<input id="search" aria-label="${label}" placeholder="${label}" value="${e(state.query||'')}" autocomplete="off"><button class="plain search-clear" type="button" data-action="clear-search" aria-label="清空搜索" ${state.query?'':'hidden'}>×</button></form>`;}
 
 const oecdTypes=[
-  ['强制行动','Forced action','把注册、交出更多个人信息等额外操作设为使用功能的前提。','开通与通讯录无关的功能前，必须开放通讯录权限。'],
+  ['强制行动','Forced action','把注册、交出更多个人信息等额外操作设为使用功能的前提。','浏览商品前，必须先注册账户。'],
   ['界面干扰','Interface interference','通过信息呈现、视觉层级、措辞或默认设置，让经营者偏好的选项占优。','「同意」是醒目的主按钮，「拒绝」只有一行小字。'],
   ['反复催促','Nagging','反复提出有利于经营者的请求，消耗用户的时间和耐心。','拒绝开启通知后，应用仍反复弹窗请求授权。'],
   ['设置障碍','Obstruction','给用户想完成的操作增加多余的步骤或困难，让人更容易放弃。','要删除账号，用户必须逐层翻找多个设置菜单。'],
@@ -448,13 +613,14 @@ const oecdTypes=[
 ];
 function oecdIndex(){
   const categories=oecdTypes.map(([title,english,definition,example])=>{
-    const demo=english==='Obstruction'?'<a class="oecd-play" href="oecd-demo.html">体验会员退订 <span aria-hidden="true">→</span></a>':'';
+    const demos={'Forced action':['contacts','浏览商品'],'Obstruction':['subscription','会员退订'],'Interface interference':['interface','阅读新闻'],'Nagging':['nagging','试学课程'],'Sneaking':['sneaking','购买门票'],'Social proof':['social','预订酒店'],'Urgency':['urgency','挑选床垫']};
+    const [key,label]=demos[english];
+    const demo=`<a class="oecd-play" href="#type?demo=${key}">体验${label} <span aria-hidden="true">→</span></a>`;
     return `<li class="oecd-category">
-      <h2>${title}</h2>
-      <p class="oecd-english" lang="en">${english}</p>
-      <p class="oecd-definition">${definition}</p>
+      <div class="oecd-name"><h2>${title}</h2><p class="oecd-english" lang="en">${english}</p></div>
+      <div class="oecd-description"><p class="oecd-definition">${definition}</p>
       <p class="oecd-example"><span>例</span> ${example}</p>
-      ${demo}
+      ${demo}</div>
     </li>`;
   }).join('');
   return `<div class="page-heading oecd-heading">
@@ -491,6 +657,9 @@ function categoryFor(r,view){
   if(isExample(r))return '实例';
   return labels[r.kind];
 }
+function caseDisplayDate(r){
+  return r.date || window.ATLAS_CASE_DISPLAY_DATES?.[r.id] || '';
+}
 function matchingRecords(criteria){
   const law=criteria.view==='law';
   const found=filterRecords(records,law?{...criteria,region:''}:criteria);
@@ -500,6 +669,17 @@ function matchingRecords(criteria){
   if(criteria.view==='paper' && criteria.sort!=='title'){
     const date=r=>r.date||paperYears.get(r.id)||'';
     filtered.sort((a,b)=>criteria.sort==='oldest'?date(a).localeCompare(date(b)):date(b).localeCompare(date(a)));
+  }
+  if(criteria.view==='case' && criteria.sort!=='title'){
+    const sortDate=r=>{
+      const match=caseDisplayDate(r).match(/^(\d{4})(?:[- 年]+(\d{1,2}))?(?:[- 月]+(\d{1,2}))?/);
+      return match ? match[1]+(match[2]||'0').padStart(2,'0')+(match[3]||'0').padStart(2,'0') : '';
+    };
+    filtered.sort((a,b)=>{
+      const av=caseDisplayDate(a),bv=caseDisplayDate(b);
+      if(!av || !bv)return av ? -1 : bv ? 1 : 0;
+      return criteria.sort==='oldest'?sortDate(a).localeCompare(sortDate(b)):sortDate(b).localeCompare(sortDate(a));
+    });
   }
   return filtered;
 }
@@ -591,8 +771,9 @@ function renderFilters(){
   const count=selected.length
     ? `<span class="filter-count" aria-label="已选 ${selected.length} 项">${selected.length}</span>`
     : '';
+  const toggleLabel=extra.some(([key])=>key==='sort')?'筛选与排序':moreFiltersOpen?'收起筛选':'更多筛选';
   document.querySelector('.filter-control').innerHTML=rows
-    ? `<button class="facet-disclosure" id="facet-toggle" type="button" data-action="toggle-filters" aria-expanded="${moreFiltersOpen}" aria-controls="facet-extra">${moreFiltersOpen?'收起筛选':'更多筛选'}${count}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>`
+    ? `<button class="facet-disclosure" id="facet-toggle" type="button" data-action="toggle-filters" aria-expanded="${moreFiltersOpen}" aria-controls="facet-extra">${toggleLabel}${count}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>`
     : '';
   const reset=applied?'<button class="facet-reset" data-action="clear-facets" type="button">清除筛选</button>':'';
   const criteria=selected.length && !moreFiltersOpen ? `<span>${e(selected.join('　/　'))}</span>`:'';
@@ -608,7 +789,14 @@ function changeFacet(key,value){
   document.getElementById('facet-'+key+'-'+encodeURIComponent(value))?.focus({preventScroll:true});
 }
 function renderLibrary(){
-  if(state.view==='type'){main.innerHTML=oecdIndex();return;}
+  if(state.view==='type'){
+    const demos={contacts:{title:'浏览商品',src:'forced-action-demo.html'},subscription:{title:'会员退订',src:'linear-oecd-demo.html'},interface:{title:'阅读新闻',src:'pattern-experiences.html',kind:'interface'},nagging:{title:'试学课程',src:'pattern-experiences.html',kind:'nagging'},sneaking:{title:'购买门票',src:'pattern-experiences.html',kind:'sneaking'},social:{title:'预订酒店',src:'pattern-experiences.html',kind:'social'},urgency:{title:'挑选床垫',src:'pattern-experiences.html',kind:'urgency'}};
+    const demo=demos[state.demo]||demos.contacts;
+    main.innerHTML=state.demo
+      ? `<div class="demo-page-heading"><a href="#type" class="demo-return">← 暗黑模式类型</a><h1>${demo.title}</h1></div><iframe class="demo-frame" title="${demo.title}模拟体验" src="${demo.src}?embedded=1${demo.kind?`&kind=${demo.kind}`:''}&v=experiences-20261126r"></iframe>`
+      : oecdIndex();
+    return;
+  }
   const create={issue:'新建问题',example:'新建实例',concept:'新建概念'}[state.view]||'收录';
   main.innerHTML=`<div class="page-heading"><h1>${meta[state.view][0]} <span id="result-count" class="result-count" role="status" aria-label="结果条数"></span></h1></div>
     <div class="list-tools">${searchBar()}<div class="filter-control"></div></div>
@@ -627,9 +815,10 @@ function caseSummary(r){
 }
 function recordCard(r){
   const showKind=['all','saved'].includes(state.view);
+  const conciseCase=state.view==='case'&&r.kind==='case';
   const title=r.kind==='paper'&&r.en?r.en:r.title;
   const facts=[showKind?(isQuestion(r)?'研究问题':isExample(r)?'实例':isConcept(r)?'概念':labels[r.kind]):'',r.region!=='通用'&&r.region!=='未标注'?r.region:'',r.source].filter(Boolean);
-  return `<article class="record-card"><a id="row-${e(r.id)}" class="entry-open ${state.entry===r.id?'selected-entry':''}" ${state.entry===r.id?'aria-current="true"':''} href="${entryURL(r.id)}"><span class="entry-mark" aria-hidden="true">${icon(r.kind)}</span><div class="entry-copy"><h2 ${r.kind==='paper'&&/[a-zA-Z]/.test(title.charAt(0))?'lang="en"':''}>${e(title)}</h2><div class="entry-meta">${facts.map(v=>`<span>${e(v)}</span>`).join('')}</div>${r.summary?`<p>${e(r.kind==='case'?caseSummary(r):r.summary)}</p>`:''}</div></a><div class="record-side"><span class="record-date">${e(r.date)}</span><button class="save-button ${r.saved?'saved':''}" data-action="save" data-id="${e(r.id)}" aria-label="${r.saved?'取消收藏':'收藏'}：${e(r.title)}" aria-pressed="${r.saved}">${icon('saved')}</button></div></article>`;
+  return `<article class="record-card"><a id="row-${e(r.id)}" class="entry-open ${state.entry===r.id?'selected-entry':''}" ${state.entry===r.id?'aria-current="true"':''} href="${entryURL(r.id)}"><span class="entry-mark" aria-hidden="true">${icon(r.kind)}</span><div class="entry-copy"><h2 ${r.kind==='paper'&&/[a-zA-Z]/.test(title.charAt(0))?'lang="en"':''}>${e(title)}</h2>${!conciseCase?`<div class="entry-meta">${facts.map(v=>`<span>${e(v)}</span>`).join('')}</div>${r.summary?`<p>${e(r.kind==='case'?caseSummary(r):r.summary)}</p>`:''}`:''}</div></a><div class="record-side"><span class="record-date">${e(r.kind==='case'?caseDisplayDate(r):r.date)}</span><button class="save-button ${r.saved?'saved':''}" data-action="save" data-id="${e(r.id)}" aria-label="${r.saved?'取消收藏':'收藏'}：${e(r.title)}" aria-pressed="${r.saved}">${icon('saved')}</button></div></article>`;
 }
 function conceptTitle(r){
   return `${e(r.title)}${r.aliases?`（${e(r.aliases)}）`:''}${r.english?` <span class="concept-title-en" lang="en">（${e(r.english)}）</span>`:''}`;
@@ -678,6 +867,19 @@ function lawGroups(items){
   names.sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'zh-CN')});
   return names.map((name,index)=>({name,index,items:items.filter(r=>lawJurisdiction(r)===name)}));
 }
+const legalQuestionThemes=[
+  ['规则设计与法律定性',['research-question-ucpd-classification','research-question-adaptive-regulation','research-question-empirical-legal-translation','question-d25-legalpatchwork','question-d25-dfareform','question-d25-outcomesandprofit']],
+  ['信息披露与合同效力',['research-question-standard-terms-notice','research-question-standard-terms-fairness','research-question-consumer-reconsideration','research-question-privacy-policy-contract','research-question-privacy-disclosure-audience','research-question-disclosure-authority','research-question-disclosure-cost-proportionality','research-question-disclosure-enforcement']],
+  ['同意、退出与数据权利',['research-question-n23-cancellation','question-n23-s0762-ndyj9j3m','question-n24-baseline','question-n24-childconsent','question-n24-automatedconsent','research-question-n24-legitimate-objection','question-d25-fairnesstransparency','question-a25-deletionmodality','question-a25-payorconsent']],
+  ['平台义务与责任',['research-question-platform-duty-liability','research-question-platform-transaction-functions','question-n23-c032-qec75wsu']],
+  ['取证、执法与救济',['research-question-interface-evidence','question-f25-platformproof9','question-n23-s0678-zpjhwsqp','question-d25-publicprivateenforce','question-d25-regcoordination','question-d25-compliancefollowup','question-d25-technicalproofcost','question-d25-doubleenforcement','question-d25-collectiverisk']]
+];
+function renderLegalQuestionGroups(items,renderCard){
+  const classified=new Set(legalQuestionThemes.flatMap(([,ids])=>ids));
+  const groups=legalQuestionThemes.map(([label,ids])=>({label,items:items.filter(r=>ids.includes(r.id))}));
+  groups.push({label:'其他法律问题',items:items.filter(r=>!classified.has(r.id))});
+  return groups.filter(group=>group.items.length).map(group=>`<section class="question-subgroup"><h3>${e(group.label)}</h3><div class="question-list">${group.items.map(renderCard).join('')}</div></section>`).join('');
+}
 function renderResults(){
   const box=document.querySelector('#results');if(!box)return;
   const filtered=matchingRecords(state);
@@ -700,7 +902,7 @@ function renderResults(){
     const categoryOf=concept?conceptGroup:questionGroup;
     const prefix=concept?'concept-group':'question-group';
     const groups=categories.map(([key,label])=>({key,label,items:filtered.filter(r=>categoryOf(r)===key)})).filter(group=>group.items.length);
-    box.innerHTML=`<div class="question-groups">${groups.map(({key,label,items})=>`<section class="question-group" id="${prefix}-${key}"><h2 tabindex="-1">${label}</h2><div class="question-list">${items.map(renderCard).join('')}</div></section>`).join('')}</div>`;
+    box.innerHTML=`<div class="question-groups">${groups.map(({key,label,items})=>`<section class="question-group" id="${prefix}-${key}"><h2 tabindex="-1">${label}</h2>${!concept&&key==='law'?renderLegalQuestionGroups(items,renderCard):`<div class="question-list">${items.map(renderCard).join('')}</div>`}</section>`).join('')}</div>`;
     return;
   }
   if(state.view==='law'){
@@ -830,6 +1032,10 @@ function conceptPassages(r){
     return fields;
   });
 }
+window.AtlasContentReview.references(paperReferences,(paper,id)=>{
+  const row=records.find(r=>r.id===id&&!r.deleted), activeID=activePaperID(paper);
+  return !!(row&&activeID&&paperIDsForText(row.body).includes(activeID));
+});
 const citedByRecord = new Map();
 for (const [paper, entries] of Object.entries(paperReferences)) {
   for (const id of entries) {
@@ -984,27 +1190,22 @@ function archiveContent(p){
   }).join('');
   const doi=p.doi?externalLink(p.url,(p.doiLabel||'DOI')+' · '+p.doi):externalLink(p.url,'文献来源');
   const pdf=p.pdf?`<a href="${e(p.pdf)}" target="_blank" rel="noopener noreferrer">${e(p.pdfLabel||'原文 PDF')} ↗</a>`:'';
-  const licensedPdf={
-    'assets/reading-20261123/susser.pdf':['CC BY 3.0 DE','https://creativecommons.org/licenses/by/3.0/de/'],
-    'assets/reading-20261123/s0751.pdf':['CC BY 3.0 DE','https://creativecommons.org/licenses/by/3.0/de/'],
-    'assets/reading-20261123/s0772.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0016.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0038.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0197.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0262.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0281.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],
-    'assets/reading-20261123/s0434.pdf':['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']
-  }[p.pdf];
-  const license=licensedPdf?externalLink(licensedPdf[1],licensedPdf[0]):'';
-
   let venue=p.venue||'';
   const journal=venue.match(/^([^·]+?)\s*·\s*\((\d+)\)\s*·\s*(\d+)-(\d+)$/);
   if(journal && /[\u3400-\u9fff]/.test(journal[1]))venue=`《${journal[1].trim()}》${p.year} 年第 ${journal[2]} 期，第 ${journal[3]}—${journal[4]} 页`;
-  const info=prose(venue)+((doi||pdf)?`<div class="source-tools">${doi}${pdf}${license}</div>`:'');
+  const info=prose(venue)+((doi||pdf)?`<div class="source-tools">${doi}${pdf}</div>`:'');
   return `<article class="archive-article reader-paper"><header class="archive-header"><h1>${e(p.title)}</h1>${metadata([p.authors,p.year])}</header>${section('文献信息',info)}${section('原文摘要',p.abstract?`<p class="archive-abstract">${e(p.abstract)}</p>`:'')}${section('目录',p.outline?.length?outlineMarkup(p.outline):'')}${section('知识库中的引用',backlinks)}</article>`;
 }
 
+function paperDisplayRecord(r){
+  if(r.kind!=='paper'||r.id!=='paper-scale')return r;
+  return {...r,
+    body:r.body.replace('阅读线索：分类标准、识别方法，以及“发现某种设计”与“证明违法”之间的区别。','阅读线索：分类标准、识别方法。'),
+    note:r.note.replace('；法律评价仍需独立论证。','。').replace('法律评价仍需独立论证。','').trim()
+  };
+}
 function peekContent(r){
+  r=paperDisplayRecord(r);
   const reading=readingEntry(r);
   if(reading)return reading;
   const heading=`<header class="archive-header"><h1>${e(r.title)}</h1></header>`;
@@ -1013,6 +1214,7 @@ function peekContent(r){
   return `<article class="archive-article">${heading}${body}${(isExample(r)||r.kind==='law')?renderResearchFigure(r.id):''}${r.kind==='law'?regulatoryLinks(r):''}${conceptBacklinks(r)}${source}${readingCitations(r)}</article>`;
 }
 function showPeekEntry(id,push=true){
+  id=window.AtlasContentReview.redirect(id);
   const r=active().find(x=>x.id===id);if(!r)return;
   if(!peek.open)peekStack=[];
   if(push){if(peekStack.length)peekStack[peekStack.length-1].scroll=peek.scrollTop;peekStack.push({id,scroll:0});}
@@ -1023,7 +1225,7 @@ function showPeekEntry(id,push=true){
 function backPeek(){if(peekStack.length<2)return;peekStack.pop();showPeekEntry(peekStack[peekStack.length-1].id,false);}
 function renderResearchFigure(key){
   const sources=[(window.ATLAS_MATHUR_FIGURES||{})[key], reading.figures[key]].filter(Boolean);
-  return sources.flatMap(f=>[f,...(f.extra||[])]).filter(item=>/^assets\/(?:reading-20261123\/[a-z0-9-]+\.jpg|mathur\/[a-z0-9-]+\.png|timms\/[a-z0-9-]+\.avif|mildner\/[a-z0-9-]+\.png|references\/[a-z0-9-]+\.(?:png|jpg)|isola\/[a-z0-9-]+\.png)$/.test(item.path)).map(item=>`<figure class="research-figure" data-figure="${e(key)}"><a href="${e(item.path)}" target="_blank" rel="noopener noreferrer"><img src="${e(item.path)}" alt="${e(item.alt)}" loading="lazy"></a><figcaption>${e(key==='research-question-user-recognition-s0782'?'图 2　识别调查的提问顺序。Di Geronimo 等，PDF 第 7 页。':item.caption)}</figcaption></figure>`).join('');
+  return sources.flatMap(f=>[f,...(f.extra||[])]).filter(item=>/^assets\/(?:reading-20261123\/[a-z0-9-]+\.jpg|reading-20261124\/[a-z0-9-]+\.jpg|reading-ten-20261124\/[a-z0-9-]+\.jpg|reading-d25\/[a-z0-9-]+\.jpg|reading-a25\/[a-z0-9-]+\.jpg|reading-b25\/[a-z0-9-]+\.jpg|reading-c25\/[a-z0-9-]+\.jpg|reading-e25\/[a-z0-9-]+\.jpg|reading-f25\/[a-z0-9-]+\.jpg|mathur\/[a-z0-9-]+\.png|timms\/[a-z0-9-]+\.avif|mildner\/[a-z0-9-]+\.png|references\/[a-z0-9-]+\.(?:png|jpg)|isola\/[a-z0-9-]+\.png)$/.test(item.path)).map(item=>`<figure class="research-figure" data-figure="${e(key)}"><a href="${e(item.path)}" target="_blank" rel="noopener noreferrer"><img src="${e(item.path)}" alt="${e(item.alt)}" loading="lazy"></a><figcaption>${e(key==='research-question-user-recognition-s0782'?'图 2　识别调查的提问顺序。Di Geronimo 等，PDF 第 7 页。':item.caption)}</figcaption></figure>`).join('');
 }
 function questionParts(body){
   const text=body.trim().replace(/\r\n?/g,'\n');
@@ -1096,8 +1298,19 @@ function caseContent(r){
     if(last.startsWith('Isola 与 Esposito 在讨论')){discussion=paragraphs.pop();facts=paragraphs.join('\n\n');}
   }
   const documents=[];
-  if(r.url)documents.push(externalLink(r.url,r.source||'原始来源'));
-  else if(r.source)documents.push(e(r.source));
+  const relatedMaterials=[];
+  const audit=window.ATLAS_CASE_SOURCE_AUDIT?.[r.id];
+  const addition=window.ATLAS_CASE_PRIMARY_20261126?.[r.id];
+  const useAddition=addition && (r.url||'')===(addition.previousUrl||'');
+  const addedUrls=new Set(useAddition?(addition.primary||[]).map(item=>item.url):[]);
+  // Preserve a separately edited source supplied by the user.
+  const useAudit=audit && (r.url||'')===(audit.previousUrl||'');
+  if(useAudit){
+    (audit.primary||[]).forEach(item=>documents.push(externalLink(item.url,item.label)));
+    (audit.related||[]).filter(item=>!addedUrls.has(item.url)).forEach(item=>relatedMaterials.push(externalLink(item.url,item.label)));
+  }else if(r.url && !addedUrls.has(r.url))documents.push(externalLink(r.url,r.source||'原始来源'));
+  else if(!r.url && r.source)relatedMaterials.push(e(r.source));
+  if(useAddition)(addition.primary||[]).filter(item=>!(useAudit&&(audit.primary||[]).some(existing=>existing.url===item.url))).forEach(item=>documents.push(externalLink(item.url,item.label)));
   if(easy)documents.push(externalLink('https://en.agcm.it/en/media/press-releases/2014/2/alias-2105','意大利竞争与市场管理局｜旅行保险执法公告（2014 年 2 月）'));
   if(r.id==='case-vonage')documents.push(externalLink('https://www.ftc.gov/system/files/ftc_gov/pdf/Vonage-Complaint.pdf','FTC 起诉书（PDF）'),externalLink('https://www.ftc.gov/system/files/ftc_gov/pdf/Vonage-Stipulated-Final-Order.pdf','FTC 和解命令（PDF）'));
   if(r.id==='case-epic')documents.push(externalLink('https://www.ftc.gov/legal-library/browse/cases-proceedings/1923203-epic-games-matter','FTC 案件材料'));
@@ -1108,7 +1321,7 @@ function caseContent(r){
     legal='意大利《消费者法典》第 20、22、24、25 条。监管机关同时考察了购买保险时的信息遗漏，以及旅客申请退款时须承担的费用和手续。';
   }
   const quote=easy?`<div class="question-excerpt"><h3>决定书原文</h3><blockquote>“[…] setting onerous and disproportionate hindrances for the exercise of the consumer’s right to be refunded […]”</blockquote><p class="citation-place">意大利竞争与市场管理局，PS7488 号决定，第 93 段</p></div>`:'';
-  return section('案件事实',prose(facts)+renderResearchFigure(r.id))+section('处理结果',prose(example?example.result:caseSummary(r)))+section('法律依据与理由',prose(legal)+quote)+section('分析',r.note&&r.note!==seed?.note?prose(r.note):'')+section('原始材料',documents.some(Boolean)?`<div class="source-links">${documents.join('')}</div>`:'')+sourceCitations(r,'引用本案的文献',discussion)+regulatoryLinks(r);
+  return section('案件事实',prose(facts)+renderResearchFigure(r.id))+section('处理结果',prose(example?example.result:caseSummary(r)))+section('法律依据与理由',prose(legal)+quote)+section('分析',r.note&&r.note!==seed?.note?prose(r.note):'')+section('原始材料',documents.some(Boolean)?`<div class="source-links">${documents.join('')}</div>`:'')+section('相关资料',relatedMaterials.some(Boolean)?`<div class="source-links">${relatedMaterials.join('')}</div>`:'')+sourceCitations(r,'引用本案的文献',discussion)+regulatoryLinks(r);
 }
 function studyDistribution(r){
   if(r.id!=='study-mildner-user-survey'||!r.body.includes('426 次回答“有”，408 次“可能有”，710 次“没有”'))return '';
@@ -1124,10 +1337,20 @@ function lawContent(r){
   const commentary=ecommerce?paragraphs.filter(v=>v.startsWith('杨菲以')):[];
   const seed=window.ATLAS_SEED.find(v=>v.id===r.id);
   const body=paragraphs.filter(v=>!commentary.includes(v) && !(ecommerce && seed?.body===v)).join('\n\n');
-  const official=r.url?externalLink(r.url,r.source||'官方文本'):e(r.source||'');
+  const originals=window.ATLAS_LAW_PRIMARY_20261126?.[r.id]||[];
+  const originalUrls=new Set(originals.map(item=>item.url));
+  const obsoleteFtc='https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section45&num=0&edition=prelim';
+  const official=r.url&&!originalUrls.has(r.url)&&!(r.id==='law-ftc-section5'&&r.url===obsoleteFtc)?externalLink(r.url,r.source||'官方文本'):(!r.url&&r.source?e(r.source):'');
   const quote=ecommerce?'电子商务经营者搭售商品或者服务，应当以显著方式提请消费者注意，不得将搭售商品或者服务作为默认同意的选项。':'';
-  const materials=quote?`<blockquote>${e(quote)}</blockquote>`:'';
-  const primary=section('条文原文',materials+(official?`<div class="source-tools">${official}</div>`:''),'law-material');
+  const materials=originals.length?originals.map(item=>`<div class="question-excerpt"><h3>${e(item.label)}</h3><blockquote>${e(item.quote).replace(/\n/g,'<br>')}</blockquote><div class="source-tools">${externalLink(item.url,item.linkLabel||'官方文本')}</div></div>`).join(''):(quote?`<blockquote>${e(quote)}</blockquote>`:'');
+  const extraOfficial=(batchA25.lawSources?.[r.id]||[]).filter(item=>!originalUrls.has(item.url)).map(item=>externalLink(item.url,item.label)).join(' ');
+  const headingText=[r.title,r.en,lawLevels[r.id],...originals.map(item=>item.label)].filter(Boolean).join(' ');
+  const materialHeading=originals.length&&originals.every(item=>/摘要/.test(item.label))?'材料摘要'
+    :originals.some(item=>/公告|委员会分析|项目介绍|法院引述/.test(item.label))?'材料原文'
+    :/提案|草案|征求意见稿/.test(r.title)?'提案原文'
+    :/报告|指南|指导|标准|声明|通报|规范守则|职业守则|立场文件|工作文件|项目介绍|研究报告|意见|报告|\b(?:report|guidelines?|standard)\b/i.test(headingText)?'材料原文'
+    :'条文原文';
+  const primary=section(materialHeading,materials+((official||extraOfficial)?`<div class="source-tools">${official} ${extraOfficial}</div>`:''),'law-material');
   const declared=new Set([...(regulatoryRelations[r.id]||[]),...Object.keys(regulatoryRelations).filter(id=>regulatoryRelations[id].includes(r.id))]);
   const related=active().filter(v=>v.id!==r.id && (declared.has(v.id)||v.patterns.some(name=>r.patterns.includes(name))));
   const conceptNames=new Set(r.patterns);
@@ -1163,7 +1386,7 @@ function readingEntry(r,withActions=false){
     const body=split>=0?prose(r.body.slice(0,split))+chart+prose(r.body.slice(split+2)):prose(r.body)+chart;
     content=(interfaceFirst?fig:'')+body+(interfaceFirst?'':fig)+sourceCitations(r,'来源文献');
   }else if(r.kind==='case'){
-    css='case-article';metaValues=[r.region==='未标注'?'':r.region,r.date];
+    css='case-article';metaValues=[r.region==='未标注'?'':r.region,caseDisplayDate(r)];
     if(r.id==='case-easyjet-insurance-ps7488')metaValues.push('意大利竞争与市场管理局','PS7488');
     content=caseContent(r);
   }else if(r.kind==='law'){
@@ -1225,13 +1448,15 @@ function conceptContent(r){
     const annotation=fields['批注'] || '';
     const jump=annotation.match(/^atlas-annotation:\/\/open-pdf\/library\/items\/[A-Z0-9]{8}\?page=([1-9]\d*)&annotation=([A-Z0-9]{8})$/);
     const evidence=jump && window.ATLAS_CONCEPT_EXCERPTS?.[r.id]?.[jump[2]];
-    const pages=evidence?.excerpt===fields['划线']?evidence?.pdfPages:null;
+    const audited=jump && window.ATLAS_CONTENT_REVIEW.concepts.find(item=>item.id===r.id&&item.annotation===jump[2]&&item.quote===fields['划线']);
+    const pages=audited?.pages||(evidence?.excerpt===fields['划线']?evidence?.pdfPages:null);
+    const sourceTerms=[...(evidence?.terms||[]),...(window.ATLAS_CONTENT_REVIEW.terms[r.id]?.[jump?.[2]]||[]),...(audited?.terms||[])];
     const author=(fields['作者']||'').trim();
     const year=author.match(/[（(](\d{4}[a-z]?)[）)]$/i);
     const heading=[year?author.slice(0,year.index).trim():author,fields['文献']].filter(Boolean).join('｜');
-    const pageLabel=pages?'PDF 第 '+[pages[0],...(pages.length>1?[pages.at(-1)]:[])].join('–')+' 页':fields['页码'];
+    const pageLabel=pages?'PDF 第 '+pages.join('、')+' 页':fields['页码'];
     const location=[year?.[1],pageLabel].filter(Boolean).join(' · ');
-    const excerpt=fields['划线']?`<div class="question-excerpt concept-excerpt"><h3>原文摘录</h3><blockquote>${highlightConcept(fields['划线'],r,evidence?.terms||[])}</blockquote></div>`:'';
+    const excerpt=fields['划线']?`<div class="question-excerpt concept-excerpt"><h3>原文摘录</h3><blockquote>${highlightConcept(fields['划线'],r,sourceTerms)}</blockquote></div>`:'';
     const summary=summaries.size?`<div class="question-summary"><h3>AI 整理</h3>${Array.from(summaries,s=>`<div class="prose">${linkedProse(s)}</div>`).join('')}</div>`:'';
     return `<section class="question-source"><header class="question-source-header"><h2>${peekLink(paperID,heading,'paper-heading-link')}</h2>${location?`<p>${e(location)}</p>`:''}</header>${excerpt}${illustration}${summary}<div class="concept-source-links">${jump?pdfPageLinks(readingPapers.get(paperID),pages||[Number(jump[1])]):''}${doiURL?`<a href="${e(doiURL)}" target="_blank" rel="noopener noreferrer">DOI ↗</a>`:''}</div></section>`;
   });
@@ -1243,8 +1468,9 @@ function conceptContent(r){
 }
 
 function renderArticle(id){
-  const r=records.find(x=>x.id===id&&!x.deleted);
+  let r=records.find(x=>x.id===id&&!x.deleted);
   if(!r){main.innerHTML=`<div class="reading-toolbar"><a class="text-link" href="${listURL()}">关闭</a></div><div class="empty"><p>这条资料已移入回收站。</p><button class="button" data-action="backup">查看回收站</button></div>`;return;}
+  r=paperDisplayRecord(r);
   const entry=readingEntry(r,true);
   if(entry){
     const archived=Boolean(archiveForRecord(r));
@@ -1315,7 +1541,7 @@ async function action(button){const act=button.dataset.action,id=button.dataset.
   case'toggle-filters':moreFiltersOpen=!moreFiltersOpen;renderFilters();document.getElementById('facet-toggle')?.focus({preventScroll:true});break;
   case'clear-facets':Object.assign(state,facetDefaults);rememberFilters();renderResults();document.querySelector('.facet-options button')?.focus({preventScroll:true});break;
   case'peek':showPeekEntry(id);break;case'peek-back':backPeek();break;case'new':if(state.view==='example'||state.view==='concept')openKnowledgeEditor();else if(state.view==='issue')openQuestionEditor();else if(state.view==='case')openCaseEditor();else openEditor();break;case'detail':openDetail(id);break;case'edit':if(isExample(r)||isConcept(r))openKnowledgeEditor(id);else if(isQuestion(r))openQuestionEditor(id);else if(r?.kind==='case')openCaseEditor(id);else openEditor(id);break;case'close':closeDialog(button.closest('dialog'));break;case'continue-edit':utility.close();break;case'discard-edit':dirty=false;utility.close();editor.close();break;case'clear-search':state.query='';document.querySelector('#search').value='';rememberFilters();renderResults();document.querySelector('#search').focus();break;case'pattern':state.pattern=button.dataset.pattern||'';rememberFilters();renderLibrary();break;case'save':if(!r)break;if(commit(records.map(x=>x.id===id?{...x,saved:!x.saved}:x))){toast(r.saved?'已取消收藏':'已收藏')}break;case'trash':if(!r)break;if(commit(records.map(x=>x.id===id?{...x,deleted:true}:x))){route(state.view,filterParams());toast('已移入回收站')}break;case'restore':if(commit(records.map(x=>x.id===id?{...x,deleted:false}:x))){openBackup();toast('条目已恢复。')}break;case'backup':openBackup();break;case'export':exportAll();break;case'export-raw':try{exportFile(localStorage.getItem(KEY)||'',`暗黑模式_原始数据_${today()}.json`)}catch{toast('浏览器不允许读取原始数据。')}break;case'import':document.querySelector('#import-file').click();break;case'confirm-import':if(!pendingImport)break;{const map=new Map((storageError?[]:records).map(x=>[x.id,x]));pendingImport.forEach(x=>map.set(x.id,x));if(commit(includeQuestionDefaults([...map.values()]),!!storageError)){pendingImport=null;utility.close();toast('备份已合并导入。')}}break;case'copy':if(!r)break;{const citation=[r.source,r.en||r.title,r.date,r.url].filter(Boolean).join('. ');try{await navigator.clipboard.writeText(citation);toast('已复制引文')}catch{openUtility('复制引文',`<p class="utility-text">浏览器未授予剪贴板权限，可手动选择下方文字复制。</p><textarea aria-label="引文" class="copy-citation">${e(citation)}</textarea>`)}}break;case'about':openUtility('关于',`<div class="utility-text"><p>暗黑模式：案例、文献与法律规范。</p><p>栏目结构参考 <a href="https://deceptive.design/" target="_blank" rel="noopener noreferrer">Deceptive Patterns</a>，中文说明独立编写，材料逐条标注出处。</p></div>`);break}}
-document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(b){event.preventDefault();if(['new','edit','trash','backup','about','restore','export','import','confirm-import'].includes(b.dataset.action))return;action(b)}});
+document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(b){event.preventDefault();if(['new','edit','trash','backup','about','restore','export','export-raw','import','confirm-import'].includes(b.dataset.action))return;action(b)}});
 document.addEventListener('submit',event=>{if(event.target.id==='search-form'){event.preventDefault();const q=document.querySelector('#search').value.trim();state.query=q;rememberFilters();renderResults()}if(event.target.id==='entry-form'){event.preventDefault();saveEntry(event.target)}if(event.target.id==='question-form'){event.preventDefault();saveQuestion(event.target)}if(event.target.id==='knowledge-form'){event.preventDefault();saveKnowledge(event.target)}if(event.target.id==='case-form'){event.preventDefault();saveCase(event.target)}});
 document.addEventListener('input',event=>{if(event.target.closest('#entry-form')||event.target.closest('#question-form')||event.target.closest('#knowledge-form')||event.target.closest('#case-form'))dirty=true;if(event.target.id==='search'){state.query=event.target.value;rememberFilters();renderResults()}});
 document.addEventListener('change',event=>{if(event.target.id==='import-file')readImport(event.target.files[0])});
@@ -1323,6 +1549,7 @@ document.addEventListener('keydown',event=>{const editing=/INPUT|TEXTAREA|SELECT
 editor.addEventListener('cancel',event=>{if(dirty){event.preventDefault();closeDialog(editor)}});
 for(const dialog of[editor,utility]){dialog.addEventListener('close',()=>{if(!document.querySelector('dialog[open]')&&opener?.isConnected)opener.focus()})}
 let listReturn=null;
+let demoReturnTop=0, demoReviewReturnTop=null;
 let closingPane=null;
 window.addEventListener('hashchange',async ()=>{
   closingPane?.cancel();
@@ -1347,7 +1574,12 @@ window.addEventListener('hashchange',async ()=>{
       if(location.hash!==target)return;
     }
   }
+  if(previous.view==='type'&&!previous.demo&&view==='type'&&['subscription','contacts','interface','nagging','sneaking','social','urgency'].includes(new URLSearchParams(query).get('demo')))demoReturnTop=previousTop;
   readRoute();
+  if(previous.view==='type'&&previous.demo&&state.view==='type'&&!state.demo){
+    window.scrollTo({top:demoReturnTop,behavior:'instant'});
+    return;
+  }
   if(state.entry){
     if(previous.view!==state.view)listReturn=null;
     else if(!previous.entry)listReturn={entry:state.entry,list:previousList,top:previousTop};
@@ -1359,12 +1591,24 @@ window.addEventListener('hashchange',async ()=>{
   else window.scrollTo({top:original?listReturn.top:0,behavior:'instant'});
   listReturn=null;
 });
-window.addEventListener('storage',event=>{
-  if(event.key===KEY){
-    setFavorites(event.newValue);
-    render();
+window.addEventListener('message',event=>{
+  const frame=main.querySelector('.demo-frame');
+  if(!frame||event.source!==frame.contentWindow||event.origin!==location.origin)return;
+  if(event.data?.type==='atlas-demo-review'){
+    demoReviewReturnTop=Number.isFinite(event.data.returnTop)?event.data.returnTop:window.scrollY;
+    window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top-18,behavior:'instant'});
+    return;
   }
+  if(event.data?.type==='atlas-demo-resume'){
+    if(demoReviewReturnTop!==null)window.scrollTo({top:demoReviewReturnTop,behavior:'instant'});
+    demoReviewReturnTop=null;
+    return;
+  }
+  if(event.data?.type!=='atlas-demo-height')return;
+  const height=Number(event.data.height);
+  if(Number.isFinite(height)&&height>=200&&height<=10000)frame.style.height=Math.ceil(height)+'px';
 });
+window.addEventListener('storage',event=>{if(event.key===KEY){setFavorites(event.newValue);render();}});
 window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
 readRoute();
 })();

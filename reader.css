@@ -19,6 +19,7 @@
 :is(.reader-article, .reader-paper) h1 {
   margin: 0;
   font: 600 1.75rem/1.45 var(--sans);
+  text-wrap: wrap;
   overflow-wrap: anywhere;
 }
 .reader-article .concept-title-en { font-size: 1.0625rem; font-weight: 400; color: var(--reader-muted); }
